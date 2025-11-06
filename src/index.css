@@ -1,0 +1,67 @@
+@import url("https://fonts.googleapis.com/css2?family=Courgette&family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-mainColor: #0068ff;
+  --font-poppins: "Poppins", sans-serif;
+  --font-courgette: "Courgette", cursive;
+}
+
+body {
+  font-family: var(--font-poppins);
+  height: fit-content;
+}
+
+.subHeading {
+  font-family: var(--font-courgette);
+}
+
+body.darkMode {
+  background-color: #1d1d1d;
+  color: #fff;
+}
+
+body header.stickyHeader {
+  padding: 1rem 3rem;
+}
+
+body.darkMode header.stickyHeader {
+  background-color: #1d1d1d82;
+  padding: 1rem 2rem;
+}
+
+@layer components {
+  .title {
+    @apply font-semibold text-4xl text-mainColor mb-5 -mt-3;
+  }
+
+  .subTitle {
+    /* 🟢 Replace subHeading reference with direct font usage */
+    font-family: var(--font-courgette);
+    @apply text-[#C4C4C4] text-2xl;
+  }
+
+  .active {
+    @apply bg-mainColor text-white border-none;
+  }
+
+  .stickyHeader {
+    @apply bg-white/30 backdrop-blur-lg;
+  }
+
+  .section {
+    @apply container mx-auto max-w-[1100px] py-24 flex flex-col items-center w-full;
+  }
+
+  .formInput {
+    @apply w-full placeholder:text-mainColor/80 outline-none h-12 bg-white border text-mainColor border-mainColor/60 rounded-xl p-4;
+  }
+
+  .mainBtn {
+    @apply text-xl my-8 transition-all p-2 px-8 border-none bg-mainColor rounded-lg text-white;
+  }
+}
+
+.swiper-pagination {
+  bottom: -30px !important;
+}
